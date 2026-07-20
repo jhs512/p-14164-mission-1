@@ -5,6 +5,7 @@ import com.back.domain.wiseSaying.wiseSaying.entity.WiseSaying;
 import com.querydsl.jpa.impl.JPAQueryFactory;
 import lombok.RequiredArgsConstructor;
 
+import java.util.List;
 import java.util.Optional;
 
 @RequiredArgsConstructor
@@ -21,5 +22,14 @@ public class WiseSayingRepositoryImpl implements WiseSayingRepositoryCustom {
                         .where(wiseSaying.id.eq(id))
                         .fetchOne()
         );
+    }
+
+    @Override
+    public List<WiseSaying> findQAll() {
+        QWiseSaying wiseSaying = QWiseSaying.wiseSaying;
+
+        return queryFactory
+                .selectFrom(wiseSaying)
+                .fetch();
     }
 }
