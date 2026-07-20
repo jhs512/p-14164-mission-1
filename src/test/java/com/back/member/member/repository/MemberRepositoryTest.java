@@ -84,4 +84,13 @@ public class MemberRepositoryTest {
         assertThat(ret.getNumberOfElements()).isEqualTo(2);
     }
 
+    @Test
+    @DisplayName("qPaged 6")
+    void t8() {
+        Page<Member> ret = memberRepository.findQPaged("all", "1",
+                PageRequest.of(0, 10, Sort.by("username").ascending()));
+
+        assertThat(ret.getNumberOfElements()).isEqualTo(1);
+    }
+
 }

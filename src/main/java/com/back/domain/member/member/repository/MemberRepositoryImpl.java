@@ -65,6 +65,12 @@ public class MemberRepositoryImpl implements MemberRepositoryCustom {
             totalQuery
                     .where(member.nickname.contains(kw));
         }
+        else {
+            query
+                    .where(member.username.contains(kw).or(member.nickname.contains(kw)));
+            totalQuery
+                    .where(member.username.contains(kw).or(member.nickname.contains(kw)));
+        }
 
         for (var order : pageable.getSort()) {
             switch(order.getProperty()) {
