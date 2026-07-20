@@ -11,10 +11,10 @@ import java.util.Optional;
 public class MemberRepositoryImpl implements MemberRepositoryCustom{
 
 	private final JPAQueryFactory jpaQueryFactory;
+	static final QMember member = QMember.member;
 
 	@Override
 	public long qCount() {
-		QMember member = QMember.member;
 
 		return jpaQueryFactory
 				.select(member.count())
@@ -23,7 +23,6 @@ public class MemberRepositoryImpl implements MemberRepositoryCustom{
 
 	@Override
 	public Optional<Member> findQByUsername(String username) {
-		QMember member = QMember.member;
 
 		return Optional.ofNullable(
 				jpaQueryFactory
